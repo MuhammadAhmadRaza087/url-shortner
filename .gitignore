@@ -1,0 +1,6 @@
+node_modules/
+.env
+npm-debug.log*
+
+# Personal notes (deploy guide for the video), not part of the repo
+notes/

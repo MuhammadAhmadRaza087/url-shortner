@@ -1,0 +1,20 @@
+# Copy this file to /etc/caddy/Caddyfile on the server, then: sudo systemctl reload caddy
+#
+# PART 1: no domain yet. Serve the app on plain HTTP via the server IP:
+#   http://YOUR_SERVER_IP
+:80 {
+	encode gzip
+	reverse_proxy 127.0.0.1:3000
+}
+
+# PART 2: you have a domain (or use a free sslip.io one).
+# Delete the ":80 { ... }" block above, uncomment the block below and put your domain in.
+# Caddy then gets and renews a free Let's Encrypt certificate automatically.
+#
+# Own domain:      go.example.com
+# No domain:       1-2-3-4.sslip.io   (your IP with dots replaced by dashes)
+#
+# go.example.com {
+# 	encode gzip
+# 	reverse_proxy 127.0.0.1:3000
+# }
